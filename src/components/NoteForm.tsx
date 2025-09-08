@@ -21,7 +21,7 @@ export default function NoteForm({ onSave, editingNote }: NoteFormProps) {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!content.trim()) {
-      alert("Nội dung ghi chú không được bỏ trống");
+      setError("Nội dung ghi chú không được bỏ trống");
       return;
     }
     onSave(content);
@@ -38,7 +38,7 @@ export default function NoteForm({ onSave, editingNote }: NoteFormProps) {
               <SaveFilled />
             </button>
           </div>
-          <textarea className="textare" value={content} onChange={(e) => setContent(e.target.value)}></textarea>
+          <textarea value={content} onChange={(e) => setContent(e.target.value)} style={{ width: "380px" }}></textarea>
           {error && <p className="error">{error}</p>}
         </form>
       </div>
